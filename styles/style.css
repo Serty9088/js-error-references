@@ -1,0 +1,321 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+:root {
+  --accent: #9bb4d1;      /* стальной синий, мягкий */
+  --accent-light: #1e2a38;
+
+  --accent2: #d1a76c;     /* спокойный янтарный */
+  --accent2-light: #2e2418;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 20% 20%, #1a1a1a, #0d0d0d 70%) fixed;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 60px 1fr;
+    height: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  position: relative;
+}
+
+a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.2s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+.left_border {
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+  font-size: 20px;
+}
+
+/* ===========================
+   GLOBAL SCROLLBAR STYLE
+=========================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar {
+    grid-row: 1 / 3;
+    border-right: 1px solid #2a2a2a;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.3);
+    background:
+        linear-gradient(to bottom, #141414, #0f0f0f),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255,255,255,0.03) 0px,
+            rgba(255,255,255,0.03) 1px,
+            transparent 1px,
+            transparent 10px
+        );
+}
+
+.sidebar-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.sidebar-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.page-card {
+    background: #181818;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, border-color 0.2s;
+}
+
+.page-card:hover {
+    background: var(--accent2-light);
+    border-color: var(--accent2);
+    transform: translateX(4px);
+}
+
+.page-card.active {
+    background: var(--accent2-light);
+    border-color: var(--accent2);
+}
+
+.page-card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent2);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header {
+    background: #151515;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--accent2-light);
+}
+
+/* ===========================
+   PAGE CONTENT
+=========================== */
+.page {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ===========================
+   SUBPAGE TYPES
+=========================== */
+
+.sub-title {
+    background: var(--accent2-light);
+    padding: 6px 6px;
+    border-radius: 6px;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.sub-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.sub-code {
+    background: #1e1e1e;
+    border: 1px solid var(--accent2-light);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+.sub-divider {
+    height: 1px;
+    background: linear-gradient(to right, #333, transparent);
+    margin: 25px 0;
+}
+
+/* ===========================
+   EDITABLE CODE BLOCK
+=========================== */
+
+.editable-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #1e1e1e;
+    border: 1px solid var(--accent2-light);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+
+/* Wrapper for textarea + highlight */
+.code-editor-wrapper {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.code-text {
+    font-size: 20px;
+}
+
+/* Shared styles for editor & highlight */
+.code-editor,
+.highlight-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    font-family: monospace;
+    font-size: 20px;
+    line-height: 1.4;
+    padding: 20px;
+    tab-size: 4;
+    white-space: pre-wrap;
+
+    width: 100%;
+    min-height: 100px;
+
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+
+/* Highlight layer (фон + текст) */
+.highlight-layer {
+    background: #111;
+    color: #e0e0e0;
+
+    border: 1px solid var(--accent2-light);
+
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Textarea (прозрачный текст, виден только карет) */
+.code-editor {
+    background: transparent;
+    color: transparent;
+    caret-color: #4dd0e1;
+
+    border: 1px solid var(--accent2-light);
+
+    resize: none;
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.code-btn-row {
+    display: flex;
+    gap: 10px;
+}
+
+.code-btn {
+    padding: 6px 12px;
+    background: var(--accent2-light);
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.code-btn:hover {
+    background: #37474f;
+}
+
+/* ===========================
+   MINI CONSOLE
+=========================== */
+.code-console {
+    margin-top: 5px;
+    padding: 10px;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 20px;
+    min-height: 40px;
+    color: #b0bec5;
+    white-space: pre-wrap;
+}
